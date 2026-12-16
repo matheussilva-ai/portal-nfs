@@ -83,12 +83,25 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:1
 .topbar{background:var(--surface);border-bottom:1px solid var(--border);padding:0 32px;height:64px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50;box-shadow:var(--shadow-sm);}
 .tb-title{font-family:var(--font-display);font-size:16px;font-weight:900;color:var(--text);}
 .tb-sub{font-size:12px;color:var(--text-muted);font-weight:600;}
-.month-nav-box{display:inline-flex;align-items:center;background:var(--surface2);border:1.5px solid var(--border);border-radius:999px;padding:3px;gap:2px;box-shadow:var(--shadow-sm);}
-.mn-arrow{background:transparent;border:none;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:900;color:var(--text-muted);cursor:pointer;transition:all .15s;line-height:1;}
-.mn-arrow:hover{background:var(--surface);color:var(--purple);box-shadow:var(--shadow-sm);}
-.month-btn{display:flex;align-items:center;gap:7px;background:var(--surface);border:1.5px solid var(--purple-border);border-radius:999px;padding:6px 14px;font-size:12.5px;font-weight:800;color:var(--purple);cursor:pointer;font-family:var(--font-display);transition:all .15s;outline:none;}
-.month-btn:hover{background:var(--purple-light);border-color:var(--purple);}
-.mdot{width:7px;height:7px;border-radius:50%;background:var(--purple);}
+.month-nav-box{display:inline-flex;align-items:center;background:var(--purple-light);border:1.5px solid var(--purple-border);border-radius:999px;padding:4px;gap:4px;box-shadow:var(--shadow-sm);}
+.mn-arrow{background:var(--surface);border:1px solid var(--purple-border);width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:900;color:var(--purple-deep);cursor:pointer;transition:all .15s;line-height:1;}
+.mn-arrow:hover{background:var(--purple);color:#fff;border-color:var(--purple);box-shadow:var(--shadow-sm);}
+.month-btn{display:flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--purple) 0%,var(--purple-dark) 100%);border:none;border-radius:999px;padding:7px 18px;font-size:14px;font-weight:900;color:#fff;cursor:pointer;font-family:var(--font-display);transition:all .15s;outline:none;box-shadow:0 3px 10px rgba(115,94,199,0.28);letter-spacing:0.2px;}
+.month-btn:hover{filter:brightness(1.08);transform:translateY(-1px);box-shadow:0 5px 14px rgba(115,94,199,0.38);}
+.mdot{width:8px;height:8px;border-radius:50%;background:var(--brand-yellow);box-shadow:0 0 6px rgba(244,220,148,0.8);}
+
+/* DESTAQUE DE PERÍODO NO DASHBOARD */
+.dash-period-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;background:linear-gradient(135deg,#362D64 0%,#5A46A8 100%);color:#fff;border-radius:var(--radius-lg);padding:16px 24px;margin-bottom:20px;box-shadow:var(--shadow);}
+.dpb-left{display:flex;align-items:center;gap:14px;}
+.dpb-ico{width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.22);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.dpb-eyebrow{font-size:10.5px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--brand-mint);margin-bottom:2px;font-family:var(--font-display);}
+.dpb-title-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.dpb-month{font-family:var(--font-display);font-size:24px;font-weight:900;letter-spacing:-0.4px;line-height:1.1;color:#fff;}
+.dpb-badge{font-size:11px;font-weight:800;padding:3px 10px;border-radius:999px;background:rgba(244,220,148,0.2);color:var(--brand-yellow);border:1px solid rgba(244,220,148,0.4);font-family:var(--font-display);}
+.dpb-badge.atual{background:rgba(16,185,129,0.22);color:#A7F3D0;border-color:rgba(16,185,129,0.45);}
+.dpb-actions{display:flex;align-items:center;gap:8px;flex-shrink:0;}
+.dpb-btn{background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.25);color:#fff;padding:7px 14px;border-radius:999px;font-size:12px;font-weight:800;font-family:var(--font-display);cursor:pointer;transition:all .15s;display:inline-flex;align-items:center;gap:5px;}
+.dpb-btn:hover{background:#fff;color:var(--purple-deep);}
 .btn-today{background:var(--purple-muted);border:1.5px solid var(--purple-border);color:var(--purple);padding:6px 12px;border-radius:999px;font-size:11.5px;font-weight:800;font-family:var(--font-display);cursor:pointer;transition:all .15s;display:inline-flex;align-items:center;gap:4px;}
 .btn-today:hover{background:var(--purple);color:#fff;}
 .btn-today.hidden{display:none;}
@@ -331,6 +344,9 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:1
   .cg-health-grid{grid-template-columns:1fr 1fr;padding:12px;}
   .alert-banner{flex-direction:column;align-items:flex-start;gap:10px;}
   .alert-banner button{width:100%;justify-content:center;}
+  .dash-period-bar{flex-direction:column;align-items:flex-start;padding:14px 16px;}
+  .dpb-month{font-size:20px;}
+  .dpb-actions{width:100%;justify-content:space-between;}
 }
 @media(max-width:480px){
   .stat-grid{grid-template-columns:1fr;}
@@ -439,6 +455,25 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:1
 
     <!-- DASHBOARD -->
     <section class="page active" id="page-dashboard">
+      <!-- PERÍODO EM EVIDÊNCIA -->
+      <div class="dash-period-bar">
+        <div class="dpb-left">
+          <div class="dpb-ico">📅</div>
+          <div>
+            <div class="dpb-eyebrow">Período selecionado</div>
+            <div class="dpb-title-row">
+              <div class="dpb-month" id="dash-period-lbl">Janeiro 2027</div>
+              <span class="dpb-badge" id="dash-period-badge">Orçamento 2027</span>
+            </div>
+          </div>
+        </div>
+        <div class="dpb-actions">
+          <button class="dpb-btn" onclick="changeMonthOffset(-1)" title="Mês anterior">‹ Anterior</button>
+          <button class="dpb-btn" onclick="toggleMonthDropdown()" title="Escolher mês e ano">Trocar mês ▾</button>
+          <button class="dpb-btn" onclick="changeMonthOffset(1)" title="Próximo mês">Próximo ›</button>
+        </div>
+      </div>
+
       <!-- ALERTA DE VENCIMENTOS E PRAZOS -->
       <div id="dash-alert-banner" style="display:none;margin-bottom:20px"></div>
 
@@ -878,7 +913,7 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:1
 </div>
 
 <div class="toast" id="toast"><div id="t-msg"></div><div class="t-sub" id="t-sub"></div></div>
-<div class="load-ov" id="load-ov"><div class="spin-w"><div class="spin"></div><div class="spin-lbl">Aguarde…</div></div></div>
+<div class="load-ov" id="load-ov"><div class="spin-w"><div class="spin"></div><div class="spin-lbl" id="load-lbl">Carregando dados…</div><div id="load-sub" style="font-size:11.5px;color:var(--text-dim);font-weight:600;margin-top:-6px">Consultando planilha</div></div></div>
 
 <script>
 const GAS = 'https://script.google.com/macros/s/AKfycbzg8zdU0XHLyvBK8nK_e-Ykg3ydnvjsKMfWbQ_DPtpdQmLX8298SAd06_Tkok8-H6o/exec';
@@ -922,8 +957,38 @@ function goTo(p) {
 const MESES=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
 function mlabel(ym){ const[y,m]=ym.split('-'); return `${MESES[+m-1]} ${y}`; }
 function setMlabel(ym){
-  ['mlbl','bud-lbl'].forEach(id=>{ const el=document.getElementById(id); if(el) el.textContent=mlabel(ym); });
+  const lbl = mlabel(ym);
+  ['mlbl','bud-lbl','dash-period-lbl'].forEach(id=>{ const el=document.getElementById(id); if(el) el.textContent=lbl; });
+  const badge = document.getElementById('dash-period-badge');
+  if (badge) {
+    const todayMes = new Date().toISOString().slice(0, 7);
+    const yr = (ym || '').split('-')[0];
+    if (ym === todayMes) {
+      badge.textContent = 'Mês atual · Budget ' + yr;
+      badge.className = 'dpb-badge atual';
+    } else {
+      badge.textContent = 'Budget ' + yr;
+      badge.className = 'dpb-badge';
+    }
+  }
   updateTodayButtonVisibility();
+}
+
+function onMonthSelected(newMes) {
+  if (!newMes) return;
+  S.mes = newMes;
+  setMlabel(newMes);
+  S.nfs = [];
+  S.budget = [];
+  const activePage = document.querySelector('.page.active')?.id || 'page-dashboard';
+  if (activePage === 'page-gastos') { _gastosData = null; _gastosMes = null; loadGastos(); }
+  else if (activePage === 'page-cartao') { _cartaoData = null; _cartaoMes = null; loadCartao(); }
+  else if (activePage === 'page-conferencia') { loadConferencia(); }
+  else {
+    refreshDash(true).then(() => {
+      if (activePage === 'page-lista') renderLista();
+    });
+  }
 }
 
 function changeMonthOffset(offset) {
@@ -931,22 +996,13 @@ function changeMonthOffset(offset) {
   m += offset;
   if (m > 12) { m = 1; y += 1; }
   else if (m < 1) { m = 12; y -= 1; }
-  const newMes = `${y}-${String(m).padStart(2, '0')}`;
-  S.mes = newMes;
-  setMlabel(newMes);
-  S.nfs = [];
-  S.budget = [];
-  refreshDash();
+  onMonthSelected(`${y}-${String(m).padStart(2, '0')}`);
 }
 
 function goToCurrentMonth() {
   const current = new Date().toISOString().slice(0, 7);
   if (S.mes === current) return;
-  S.mes = current;
-  setMlabel(current);
-  S.nfs = [];
-  S.budget = [];
-  refreshDash();
+  onMonthSelected(current);
 }
 
 function updateTodayButtonVisibility() {
@@ -1135,8 +1191,9 @@ async function fetchMultiMes(mes) {
   return { ok: true, nfs: Object.values(mapUniq), budget: budget };
 }
 
-async function refreshDash(){
+async function refreshDash(withLoader = false){
   if(S.gasUrl){
+    if(withLoader) showLoad(true, `Carregando ${mlabel(S.mes)}…`, 'Atualizando indicadores e orçamento');
     try{
       const json = await fetchMultiMes(S.mes);
       if(json.ok){
@@ -1146,6 +1203,9 @@ async function refreshDash(){
         setGas(true);
       }
     }catch(e){setGas(false);}
+    finally{
+      if(withLoader) showLoad(false);
+    }
   }
   const mn=S.nfs.filter(n=>getMesFinanceiro(n)===S.mes);
   const tot=mn.reduce((s,n)=>s+(parseFloat(n.valor)||0),0);
@@ -1578,7 +1638,17 @@ function toast(msg,sub='',type=''){
   t.className=`toast ${type}`;clearTimeout(_tt);t.classList.add('show');
   _tt=setTimeout(()=>t.classList.remove('show'),4000);
 }
-function showLoad(s){document.getElementById('load-ov').classList.toggle('show',s);}
+function showLoad(s, msg, sub){
+  const ov = document.getElementById('load-ov');
+  if (!ov) return;
+  if (s) {
+    const lbl = document.getElementById('load-lbl');
+    const subEl = document.getElementById('load-sub');
+    if (lbl) lbl.textContent = msg || 'Aguarde…';
+    if (subEl) subEl.textContent = sub !== undefined ? sub : 'Consultando planilha';
+  }
+  ov.classList.toggle('show', s);
+}
 
 function showValidationModal(erros) {
   const modal = document.getElementById('val-modal');
@@ -1649,12 +1719,9 @@ function renderMonthDD() {
     btn.onmouseenter = () => { if(!isActive) { btn.style.background='var(--surface2)'; btn.style.borderColor='var(--border)'; }};
     btn.onmouseleave = () => { if(!isActive) { btn.style.background='transparent'; btn.style.borderColor='transparent'; }};
     btn.onclick = () => {
-      S.mes = ym;
-      setMlabel(ym);
-      S.nfs = []; S.budget = [];
-      refreshDash();
       document.getElementById('month-dd').style.display = 'none';
       document.removeEventListener('click', closeDDOutside);
+      onMonthSelected(ym);
     };
     list.appendChild(btn);
   });
@@ -1670,7 +1737,7 @@ function onMonthChange(v) { if(v){ S.mes=v; setMlabel(v); S.nfs=[];S.budget=[];r
 // Init
 setMlabel(S.mes);
 if(S.gasUrl)setGas(true);
-refreshDash();
+refreshDash(true);
 
 // ─── LANÇAMENTO EM MASSA ────────────────────────────────────────────────────
 const M = {
