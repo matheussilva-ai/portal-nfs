@@ -145,25 +145,28 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:1
 .leg-dot.ok{background:var(--green);}
 .leg-dot.warn{background:var(--yellow);}
 .leg-dot.danger{background:var(--red);}
-.cg-health-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:12px;padding:18px 22px;}
-.cg-card{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow-sm);transition:all .2s;cursor:pointer;}
+.cg-health-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:20px 24px;}
+.cg-card{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow-sm);transition:all .2s;cursor:pointer;}
 .cg-card:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:var(--purple-border);}
-.cg-card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;}
-.cg-card-name{font-family:var(--font-display);font-size:13.5px;font-weight:900;color:var(--text);}
-.cg-card-badge{font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:999px;font-family:var(--font-display);}
+.cg-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;}
+.cg-card-name{font-family:var(--font-display);font-size:14px;font-weight:900;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.cg-card-badge{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:999px;font-family:var(--font-display);white-space:nowrap;flex-shrink:0;}
+.cg-card-badge::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor;flex-shrink:0;}
 .cg-card-badge.ok{background:var(--green-bg);color:var(--green);}
 .cg-card-badge.warn{background:var(--yellow-bg);color:var(--yellow);}
 .cg-card-badge.danger{background:var(--red-bg);color:var(--red);}
 .cg-card-badge.indef{background:var(--surface2);color:var(--text-dim);}
-.cg-card-vals{display:flex;align-items:baseline;justify-content:space-between;font-size:11.5px;color:var(--text-muted);margin-bottom:6px;}
+.cg-card-vals{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:12px;color:var(--text-muted);margin-bottom:8px;flex-wrap:wrap;}
+.cg-card-vals span{white-space:nowrap;}
 .cg-card-vals b{font-size:13px;color:var(--text);font-family:var(--font-display);font-weight:800;}
-.cg-card-bar{height:6px;background:var(--surface2);border-radius:999px;overflow:hidden;margin-bottom:6px;}
+.cg-card-bar{height:6px;background:var(--surface2);border-radius:999px;overflow:hidden;margin-bottom:10px;}
 .cg-card-fill{height:100%;border-radius:999px;transition:width .4s ease;}
 .cg-card-fill.ok{background:var(--green);}
 .cg-card-fill.warn{background:var(--yellow);}
 .cg-card-fill.danger{background:var(--red);}
 .cg-card-fill.indef{background:var(--border);}
-.cg-card-footer{display:flex;align-items:center;justify-content:space-between;font-size:11px;font-weight:700;}
+.cg-card-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11.5px;font-weight:700;padding-top:2px;}
+.cg-card-footer span{white-space:nowrap;}
 
 /* VENCIMENTO BADGES */
 .venc-badge{display:inline-flex;align-items:center;padding:3px 8px;border-radius:999px;font-size:11px;font-weight:800;white-space:nowrap;font-family:var(--font-display);}
@@ -184,7 +187,7 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:1
 .bt td{padding:13px 20px;border-bottom:1px solid var(--border);font-size:13.5px;vertical-align:middle;}
 .bt tr:last-child td{border-bottom:none;}
 .bt tbody tr:hover td{background:var(--purple-muted);}
-.cg-chip{display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:800;background:var(--purple-light);color:var(--purple);border:1px solid var(--purple-border);font-family:var(--font-display);}
+.cg-chip{display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:800;background:var(--purple-light);color:var(--purple);border:1px solid var(--purple-border);font-family:var(--font-display);white-space:nowrap;}
 .bar-w{display:flex;align-items:center;gap:10px;}
 .bar-tr{flex:1;height:8px;background:var(--surface2);border-radius:999px;overflow:hidden;min-width:60px;}
 .bar-fi{height:100%;border-radius:999px;background:var(--green);transition:width .6s cubic-bezier(.34,1.56,.64,1);}
@@ -217,7 +220,7 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:1
 .tp-badge.recorrente{background:var(--blue-bg);color:var(--blue);}
 .tp-badge.avulso{background:var(--purple-light);color:var(--purple);}
 .nf-num{font-family:var(--font-display);font-weight:900;color:var(--purple);}
-.val-txt{font-family:var(--font-display);font-weight:800;}
+.val-txt{font-family:var(--font-display);font-weight:800;white-space:nowrap;}
 
 /* FILTER BAR */
 .filter-bar{display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap;align-items:center;}
@@ -312,6 +315,7 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:1
 
 @media(max-width:1200px){
   .stat-grid{grid-template-columns:repeat(2,1fr);gap:12px;}
+  .cg-health-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
 }
 @media(max-width:768px){
   .sidebar{display:none;}
@@ -634,7 +638,7 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:1
       <div class="sec-card">
         <div class="sec-head"><div class="sec-title"><div class="sec-icon">📋</div>Notas do mês</div><span class="sec-badge" id="lista-cnt">— registros</span></div>
         <table class="nt"><thead><tr><th>Nº NF</th><th>Fornecedor</th><th>CG</th><th>Categoria</th><th>Vencimento</th><th>Valor</th><th>Tipo</th><th>Status</th><th>Anexo</th></tr></thead>
-        <tbody id="lista-body"><tr><td colspan="9"><div class="emp"><div class="emp-ico">⏳</div><div class="emp-ttl">Carregando…</div></div></td></tr></tbody></table>
+        <tbody id="lista-body"><tr><td colspan="9"><div class="emp"><div class="emp-ico">⏳</div><div class="emp-ttl">Carregando…</div></div></td></tr></tbody><tfoot id="lista-foot"></tfoot></table>
       </div>
     </section>
 
@@ -1181,7 +1185,7 @@ async function refreshDash(){
   const cSaldo=document.getElementById('card-saldo');
   if(sSaldo){
     if(tb>0){
-      sSaldo.textContent=`R$ ${Math.abs(saldo).toLocaleString('pt-BR',{minimumFractionDigits:2})}`;
+      sSaldo.textContent=`R$ ${saldo<0?'-':''}${Math.abs(saldo).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})}`;
       if(saldo<0){
         sSaldo.style.color='var(--red)';
         if(sSaldoSub) sSaldoSub.innerHTML=`<span style="color:var(--red);font-weight:700">⚠️ Orçamento estourado</span>`;
@@ -1322,27 +1326,29 @@ function renderCGHealthGrid(mn){
     const statusLabel=bt===0?'Sem teto':pct>=100?'Excedido':pct>=80?'Atenção':'Normal';
     const fillWidth=Math.min(pct,100);
     const cgShort=cg.replace('CG ','');
-    const deltaText=bt===0?'—':delta<0
-      ?`Estourou R$ ${Math.abs(delta).toLocaleString('pt-BR',{minimumFractionDigits:0})}`
-      :`Sobra R$ ${delta.toLocaleString('pt-BR',{minimumFractionDigits:0})}`;
-    const deltaColor=delta<0?'var(--red)':delta===0?'var(--text-dim)':'var(--green)';
+    const fmt2=v=>v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+    const deltaText=bt===0?'Sem base de orçado':delta<0
+      ?`Estourou R$ ${fmt2(Math.abs(delta))}`
+      :`Sobra R$ ${fmt2(delta)}`;
+    const deltaColor=bt===0?'var(--text-dim)':delta<0?'var(--red)':delta===0?'var(--text-dim)':'var(--green)';
+    const badgeText=bt>0?`${statusLabel} · ${pct}%`:statusLabel;
 
     return `
       <div class="cg-card" onclick="focusCG('${cg.replace(/'/g,"\\'")}')" title="Clique para expandir na tabela">
         <div class="cg-card-head">
           <span class="cg-card-name">${cgShort}</span>
-          <span class="cg-card-badge ${status}">${statusLabel} · ${bt>0?pct+'%':'—'}</span>
+          <span class="cg-card-badge ${status}">${badgeText}</span>
         </div>
         <div class="cg-card-vals">
-          <span>Gasto: <b>R$ ${gt.toLocaleString('pt-BR',{minimumFractionDigits:0})}</b></span>
-          <span>Orçado: R$ ${bt.toLocaleString('pt-BR',{minimumFractionDigits:0})}</span>
+          <span>Gasto: <b>R$ ${fmt2(gt)}</b></span>
+          <span>Orçado: R$ ${fmt2(bt)}</span>
         </div>
         <div class="cg-card-bar">
           <div class="cg-card-fill ${status}" style="width:${fillWidth}%"></div>
         </div>
         <div class="cg-card-footer">
           <span style="color:${deltaColor}">${deltaText}</span>
-          <span style="color:var(--purple);font-size:10.5px">Ver detalhes →</span>
+          <span style="color:var(--purple);font-size:11px">Ver detalhes →</span>
         </div>
       </div>
     `;
@@ -1412,7 +1418,8 @@ function renderBudget(mn){
        ?`⚠ estourou R$ ${Math.abs(delta).toLocaleString('pt-BR',{minimumFractionDigits:2})}`
        :`✓ faltam R$ ${delta.toLocaleString('pt-BR',{minimumFractionDigits:2})}`;
     const exp=window._exp.has(cg);
-    h+=`<tr class="cg-row" onclick="toggleCG('${cg.replace(/'/g,"\\'")}')">
+    const cgRowId='cg-row-'+cg.replace(/[^a-zA-Z0-9]/g,'-');
+    h+=`<tr class="cg-row" id="${cgRowId}" onclick="toggleCG('${cg.replace(/'/g,"\\'")}')">
       <td><span class="arr ${exp?'open':''}">▶</span><span class="cg-chip">${cgS(cg)}</span></td>
       <td style="color:var(--text-dim);font-size:12px;font-weight:600">TOTAL CG</td>
       <td style="font-family:var(--font-display);font-weight:800">R$ ${gt.toLocaleString('pt-BR',{minimumFractionDigits:2})}</td>
@@ -1526,8 +1533,21 @@ function renderLista(){
   });
   document.getElementById('lista-cnt').textContent=`${f.length} registro${f.length!==1?'s':''}`;
   const tb=document.getElementById('lista-body');
-  if(!f.length){tb.innerHTML=`<tr><td colspan="9"><div class="emp"><div class="emp-ico">🔍</div><div class="emp-ttl">Nenhuma nota encontrada</div><div class="emp-sub">Ajuste os filtros</div></div></td></tr>`;return;}
+  const tf=document.getElementById('lista-foot');
+  if(!f.length){
+    tb.innerHTML=`<tr><td colspan="9"><div class="emp"><div class="emp-ico">🔍</div><div class="emp-ttl">Nenhuma nota encontrada</div><div class="emp-sub">Ajuste os filtros</div></div></td></tr>`;
+    if(tf) tf.innerHTML='';
+    return;
+  }
   tb.innerHTML=f.map(n=>nfRow(n,true)).join('');
+  if(tf){
+    const totFilt=f.reduce((sum,n)=>sum+(parseFloat(n.valor)||0),0);
+    tf.innerHTML=`<tr style="background:var(--surface2);border-top:2px solid var(--border)">
+      <td colspan="5" style="padding:12px 20px;font-family:var(--font-display);font-weight:900;font-size:12.5px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.6px">Total filtrado (${f.length} nota${f.length!==1?'s':''})</td>
+      <td style="padding:12px 20px"><span class="val-txt" style="font-size:14px;color:var(--purple)">R$ ${totFilt.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})}</span></td>
+      <td colspan="3"></td>
+    </tr>`;
+  }
 }
 
 document.getElementById('cfg-url').value=S.gasUrl;
@@ -2532,10 +2552,22 @@ function renderGastos() {
   function fmtV(v)   { return (v >= 0 ? '+ ' : '- ') + fmt(v); }
   function pct(r,o)  { return o > 0 ? Math.min(Math.round(r/o*100), 999) : (r > 0 ? 100 : 0); }
 
-  // Pills for mes
+  // Pills for ano + mes
+  const curYearG = (_gastosMes||'2026-07').split('-')[0];
+  const curMonthG = (_gastosMes||'2026-07').split('-')[1] || '01';
+  const anoPillsG = ['2026','2027'].map(y => {
+    const on = y === curYearG;
+    return `<button onclick="switchGastosMes('${y}-${curMonthG}')"
+      style="padding:5px 12px;border-radius:999px;font-size:12px;font-weight:800;
+      border:2px solid ${on?'var(--purple-deep)':'var(--border)'};
+      cursor:pointer;
+      background:${on?'var(--purple-deep)':'var(--surface2)'};
+      color:${on?'#FFFFFF':'var(--text-muted)'};
+      transition:all .15s">${y}</button>`;
+  }).join('');
   const meses = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
-  const mesPills = meses.map((m,i) => {
-    const ym = (_gastosMes||'2026-07').split('-')[0] + '-' + String(i+1).padStart(2,'0');
+  const mesPills = anoPillsG + '<span style="width:1px;height:20px;background:var(--border);margin:0 4px;align-self:center"></span>' + meses.map((m,i) => {
+    const ym = curYearG + '-' + String(i+1).padStart(2,'0');
     const isActive = ym === _gastosMes;
     return `<button onclick="switchGastosMes('${ym}')"
       style="padding:5px 13px;border-radius:999px;font-size:12px;font-weight:600;
@@ -2764,9 +2796,15 @@ function renderCartao() {
 
   function fmt(v){ return 'R$ '+parseFloat(v).toLocaleString('pt-BR',{minimumFractionDigits:2}); }
 
+  const curYearC = (_cartaoMes||'2026-07').split('-')[0];
+  const curMonthC = (_cartaoMes||'2026-07').split('-')[1] || '01';
+  const anoPillsC = ['2026','2027'].map(function(y){
+    const on = y===curYearC;
+    return '<button onclick="switchCartaoMes(\''+y+'-'+curMonthC+'\')" style="padding:5px 12px;border-radius:999px;font-size:12px;font-weight:800;border:2px solid '+(on?'#342B60':'#E4E1EF')+';cursor:pointer;background:'+(on?'#342B60':'#F1EFF8')+';color:'+(on?'#fff':'#686187')+';transition:all .15s">'+y+'</button>';
+  }).join('');
   const meses = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
-  const mesPills = meses.map(function(m,i){
-    const ym = (_cartaoMes||'2026-07').split('-')[0]+'-'+String(i+1).padStart(2,'0');
+  const mesPills = anoPillsC + '<span style="width:1px;height:20px;background:#E4E1EF;margin:0 4px;align-self:center;display:inline-block"></span>' + meses.map(function(m,i){
+    const ym = curYearC+'-'+String(i+1).padStart(2,'0');
     const on = ym===_cartaoMes;
     return '<button onclick="switchCartaoMes(\''+ym+'\')" style="padding:5px 13px;border-radius:999px;font-size:12px;font-weight:600;border:2px solid '+(on?'#5B3FA6':'#E4E1EF')+';cursor:pointer;background:'+(on?'#5B3FA6':'transparent')+';color:'+(on?'#fff':'#6B6585')+';transition:all .15s">'+m+'</button>';
   }).join('');
@@ -2901,4 +2939,3 @@ function switchCartaoCG(cg) { _cartaoCG = cg; renderCartao(); }
 </script>
 </body>
 </html>
-
