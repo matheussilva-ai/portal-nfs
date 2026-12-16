@@ -593,10 +593,10 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:1
           </div>
           <div class="fg3" style="margin-top:16px">
             <div class="ff"><label>Unidade (CG) *</label>
-              <select id="f-cg"><option value="">Selecione…</option><option>CG Morumbi</option><option>CG Pinheiros</option><option>CG Tatuapé</option><option>CG Paraíso</option><option>CG Alphaville</option><option>CG Anália Franco</option><option>CG Santana</option><option>Escritório</option><option>MindPlace</option></select>
+              <select id="f-cg"><option value="">Selecione…</option><option>CG Morumbi</option><option>CG Pinheiros</option><option>CG Tatuapé</option><option>CG Paraíso</option><option>CG Alphaville</option><option>CG Anália Franco</option><option>CG Santana</option><option>Escritório</option><option>Hub Osasco</option><option>MindPlace</option></select>
             </div>
             <div class="ff"><label>Categoria *</label>
-              <select id="f-cat"><option value="">Selecione…</option><option>Limpeza | Serviços de Terceiros</option><option>Segurança | Serviços de Terceiros</option><option>Ar-condicionado | Manutenção Preventiva</option><option>Serviços Gerais | Manutenção Corretiva</option><option>Materiais/Equipamentos | Manutenção Corretiva</option><option>Melhorias | Obras e Benfeitorias</option><option>Enxoval da Casa Genial - Mobiliário</option><option>Enxoval da Casa Genial - Clínico</option><option>Obras e Benfeitorias - Expansão</option><option>Licenças e Regularizações - Facilities</option><option>Garantias Locatícias - Facilities</option><option>Frete de envio de equipamentos</option><option>Manutenção predial | Preventiva</option></select>
+              <select id="f-cat"><option value="">Selecione…</option><option>Limpeza | Serviços de Terceiros</option><option>Segurança | Serviços de Terceiros</option><option>Ar-condicionado | Manutenção Preventiva</option><option>Manutenção predial | Preventiva</option><option>Elevador | Manutenção Preventiva</option><option>Serviços Gerais | Manutenção Corretiva</option><option>Materiais/Equipamentos | Manutenção Corretiva</option><option>Compras de facilities</option><option>Limpeza dos estofados</option><option>Higienização equipamento de IS</option><option>Dedetização</option><option>Limpeza da caixa d'água</option><option>Atualização CNES (semestral)</option><option>Recarga de extintores de incêndio</option><option>Seguro incêndio</option><option>Revovação carta fiança</option><option>Seguro fiança - parcela</option><option>Melhorias | Obras e Benfeitorias</option><option>Enxoval da Casa Genial - Mobiliário</option><option>Enxoval da Casa Genial - Clínico</option><option>Obras e Benfeitorias - Expansão</option><option>Licenças e Regularizações - Facilities</option><option>Garantias Locatícias - Facilities</option><option>Frete de envio de equipamentos</option><option>Serviços de Tecnologia</option><option>Compra de equipamento</option></select>
             </div>
             <div class="ff"><label>Forma de pagamento</label>
               <select id="f-pgt"><option value="">Selecione…</option><option>Boleto</option><option>PIX</option><option>Cartão</option><option>Transferência</option></select>
@@ -627,7 +627,7 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:1
     <section class="page" id="page-lista">
       <div class="filter-bar">
         <input class="fi" type="text" id="fb-s" placeholder="🔍  Buscar fornecedor, nº NF…" oninput="renderLista()">
-        <select class="fs" id="fb-cg" onchange="renderLista()"><option value="">Todas as CGs</option><option>CG Morumbi</option><option>CG Pinheiros</option><option>CG Tatuapé</option><option>CG Paraíso</option><option>CG Alphaville</option><option>CG Anália Franco</option><option>CG Santana</option><option>Escritório</option><option>MindPlace</option></select>
+        <select class="fs" id="fb-cg" onchange="renderLista()"><option value="">Todas as CGs</option><option>CG Morumbi</option><option>CG Pinheiros</option><option>CG Tatuapé</option><option>CG Paraíso</option><option>CG Alphaville</option><option>CG Anália Franco</option><option>CG Santana</option><option>Escritório</option><option>Hub Osasco</option><option>MindPlace</option></select>
         <select class="fs" id="fb-st" onchange="renderLista()"><option value="">Todos os status</option><option>Enviado</option><option>Pendente</option></select>
         <select class="fs" id="fb-tp" onchange="renderLista()"><option value="">Todos os tipos</option><option>Recorrente</option><option>Avulso</option></select>
       </div>
@@ -700,20 +700,7 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:1
               <label style="font-size:11px;font-weight:700;color:var(--text-muted);text-transform:uppercase">Categoria</label>
               <select id="massa-cat-global"
                 style="padding:5px 8px;border-radius:6px;border:1.5px solid var(--purple-border);background:var(--surface);color:var(--text);font-size:12px;font-weight:600;outline:none;cursor:pointer">
-                <option value="">Selecione…</option>
-                <option>Limpeza | Serviços de Terceiros</option>
-                <option>Segurança | Serviços de Terceiros</option>
-                <option>Ar-condicionado | Manutenção Preventiva</option>
-                <option>Serviços Gerais | Manutenção Corretiva</option>
-                <option>Materiais/Equipamentos | Manutenção Corretiva</option>
-                <option>Melhorias | Obras e Benfeitorias</option>
-                <option>Enxoval da Casa Genial - Mobiliário</option>
-                <option>Enxoval da Casa Genial - Clínico</option>
-                <option>Obras e Benfeitorias - Expansão</option>
-                <option>Licenças e Regularizações - Facilities</option>
-                <option>Garantias Locatícias - Facilities</option>
-                <option>Frete de envio de equipamentos</option>
-                <option>Manutenção predial | Preventiva</option>
+                <option value="">Selecione…</option><option>Limpeza | Serviços de Terceiros</option><option>Segurança | Serviços de Terceiros</option><option>Ar-condicionado | Manutenção Preventiva</option><option>Manutenção predial | Preventiva</option><option>Elevador | Manutenção Preventiva</option><option>Serviços Gerais | Manutenção Corretiva</option><option>Materiais/Equipamentos | Manutenção Corretiva</option><option>Compras de facilities</option><option>Limpeza dos estofados</option><option>Higienização equipamento de IS</option><option>Dedetização</option><option>Limpeza da caixa d'água</option><option>Atualização CNES (semestral)</option><option>Recarga de extintores de incêndio</option><option>Seguro incêndio</option><option>Revovação carta fiança</option><option>Seguro fiança - parcela</option><option>Melhorias | Obras e Benfeitorias</option><option>Enxoval da Casa Genial - Mobiliário</option><option>Enxoval da Casa Genial - Clínico</option><option>Obras e Benfeitorias - Expansão</option><option>Licenças e Regularizações - Facilities</option><option>Garantias Locatícias - Facilities</option><option>Frete de envio de equipamentos</option><option>Serviços de Tecnologia</option><option>Compra de equipamento</option>
               </select>
               <button onclick="massaAplicarCategoria()" class="btn btn-p btn-sm" style="padding:6px 14px;font-size:12px">Aplicar a todas</button>
             </div>
@@ -734,6 +721,18 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:1
               <option value="2026-10">Outubro 2026</option>
               <option value="2026-11">Novembro 2026</option>
               <option value="2026-12">Dezembro 2026</option>
+              <option value="2027-01">Janeiro 2027</option>
+              <option value="2027-02">Fevereiro 2027</option>
+              <option value="2027-03">Março 2027</option>
+              <option value="2027-04">Abril 2027</option>
+              <option value="2027-05">Maio 2027</option>
+              <option value="2027-06">Junho 2027</option>
+              <option value="2027-07">Julho 2027</option>
+              <option value="2027-08">Agosto 2027</option>
+              <option value="2027-09">Setembro 2027</option>
+              <option value="2027-10">Outubro 2027</option>
+              <option value="2027-11">Novembro 2027</option>
+              <option value="2027-12">Dezembro 2027</option>
             </select>
             <button onclick="massaAplicarMes()" class="btn btn-p btn-sm" style="padding:6px 14px;font-size:12px">Aplicar a todas</button>
             </div>
@@ -1659,8 +1658,8 @@ const M = {
   results: [],  // { file, data, status, error, selected }
 };
 
-const CG_OPTS = ['CG Morumbi','CG Pinheiros','CG Tatuapé','CG Paraíso','CG Alphaville','CG Anália Franco','CG Santana','Escritório','MindPlace'];
-const CAT_OPTS = ['Limpeza | Serviços de Terceiros','Segurança | Serviços de Terceiros','Ar-condicionado | Manutenção Preventiva','Serviços Gerais | Manutenção Corretiva','Materiais/Equipamentos | Manutenção Corretiva','Melhorias | Obras e Benfeitorias','Enxoval da Casa Genial - Mobiliário','Enxoval da Casa Genial - Clínico','Obras e Benfeitorias - Expansão','Licenças e Regularizações - Facilities','Garantias Locatícias - Facilities','Frete de envio de equipamentos','Manutenção predial | Preventiva'];
+const CG_OPTS = ['CG Morumbi','CG Pinheiros','CG Tatuapé','CG Paraíso','CG Alphaville','CG Anália Franco','CG Santana','Escritório','Hub Osasco','MindPlace'];
+const CAT_OPTS = ['Limpeza | Serviços de Terceiros', 'Segurança | Serviços de Terceiros', 'Ar-condicionado | Manutenção Preventiva', 'Manutenção predial | Preventiva', 'Elevador | Manutenção Preventiva', 'Serviços Gerais | Manutenção Corretiva', 'Materiais/Equipamentos | Manutenção Corretiva', 'Compras de facilities', 'Limpeza dos estofados', 'Higienização equipamento de IS', 'Dedetização', "Limpeza da caixa d'água", 'Atualização CNES (semestral)', 'Recarga de extintores de incêndio', 'Seguro incêndio', 'Revovação carta fiança', 'Seguro fiança - parcela', 'Melhorias | Obras e Benfeitorias', 'Enxoval da Casa Genial - Mobiliário', 'Enxoval da Casa Genial - Clínico', 'Obras e Benfeitorias - Expansão', 'Licenças e Regularizações - Facilities', 'Garantias Locatícias - Facilities', 'Frete de envio de equipamentos', 'Serviços de Tecnologia', 'Compra de equipamento'];
 
 // Drag & drop
 const mUpz = document.getElementById('massa-upz');
@@ -1731,7 +1730,7 @@ async function massaProcessar() {
   "categoria_sugerida": "categoria do serviço",
   "descricao_servico": "descrição resumida"
 }
-Unidades: CG Morumbi, CG Pinheiros, CG Tatuapé, CG Paraíso, CG Alphaville, CG Anália Franco, CG Santana, Escritório.
+Unidades: CG Morumbi, CG Pinheiros, CG Tatuapé, CG Paraíso, CG Alphaville, CG Anália Franco, CG Santana, Escritório, Hub Osasco.
 Categorias: ${CAT_OPTS.join(', ')}.`
           })
         });
@@ -1851,6 +1850,18 @@ function renderMassaTabela() {
           <option value="2026-10" ${d.mes_referencia==='2026-10'?'selected':''}>Out/26</option>
           <option value="2026-11" ${d.mes_referencia==='2026-11'?'selected':''}>Nov/26</option>
           <option value="2026-12" ${d.mes_referencia==='2026-12'?'selected':''}>Dez/26</option>
+          <option value="2027-01" ${d.mes_referencia==='2027-01'?'selected':''}>Jan/27</option>
+          <option value="2027-02" ${d.mes_referencia==='2027-02'?'selected':''}>Fev/27</option>
+          <option value="2027-03" ${d.mes_referencia==='2027-03'?'selected':''}>Mar/27</option>
+          <option value="2027-04" ${d.mes_referencia==='2027-04'?'selected':''}>Abr/27</option>
+          <option value="2027-05" ${d.mes_referencia==='2027-05'?'selected':''}>Mai/27</option>
+          <option value="2027-06" ${d.mes_referencia==='2027-06'?'selected':''}>Jun/27</option>
+          <option value="2027-07" ${d.mes_referencia==='2027-07'?'selected':''}>Jul/27</option>
+          <option value="2027-08" ${d.mes_referencia==='2027-08'?'selected':''}>Ago/27</option>
+          <option value="2027-09" ${d.mes_referencia==='2027-09'?'selected':''}>Set/27</option>
+          <option value="2027-10" ${d.mes_referencia==='2027-10'?'selected':''}>Out/27</option>
+          <option value="2027-11" ${d.mes_referencia==='2027-11'?'selected':''}>Nov/27</option>
+          <option value="2027-12" ${d.mes_referencia==='2027-12'?'selected':''}>Dez/27</option>
         </select>`}
       </td>
       <td style="padding:10px 16px;vertical-align:middle;text-align:center">
@@ -1979,8 +1990,7 @@ function massaAplicarMes() {
   if (!v) return;
   M.results.forEach(r => { if(r.data && r.status !== 'error') r.data.mes_referencia = v; });
   renderMassaTabela();
-  const labels = {'2026-01':'Jan/26','2026-02':'Fev/26','2026-03':'Mar/26','2026-04':'Abr/26','2026-05':'Mai/26','2026-06':'Jun/26','2026-07':'Jul/26','2026-08':'Ago/26','2026-09':'Set/26','2026-10':'Out/26','2026-11':'Nov/26','2026-12':'Dez/26'};
-  toast(`Mês aplicado a todas ✓`, labels[v] || v, 'success');
+  toast(`Mês aplicado a todas ✓`, mlabel(v) || v, 'success');
 }
 
 function massaAplicarVencimento() {
@@ -2070,9 +2080,9 @@ Responda SOMENTE em JSON válido, sem markdown:
   "observacoes": "informações adicionais"
 }
 
-Categorias possíveis: Limpeza | Serviços de Terceiros, Segurança | Serviços de Terceiros, Ar-condicionado | Manutenção Preventiva, Serviços Gerais | Manutenção Corretiva, Materiais/Equipamentos | Manutenção Corretiva, Melhorias | Obras e Benfeitorias, Enxoval da Casa Genial - Mobiliário, Enxoval da Casa Genial - Clínico, Obras e Benfeitorias - Expansão, Licenças e Regularizações - Facilities, Garantias Locatícias - Facilities, Frete de envio de equipamentos, Manutenção predial | Preventiva.
+Categorias possíveis: ${CAT_OPTS.join(', ')}.
 
-Unidades: CG Morumbi, CG Pinheiros, CG Tatuapé, CG Paraíso, CG Alphaville, CG Anália Franco, CG Santana, Escritório.
+Unidades: CG Morumbi, CG Pinheiros, CG Tatuapé, CG Paraíso, CG Alphaville, CG Anália Franco, CG Santana, Escritório, Hub Osasco.
 Para identificar a unidade, use o endereço do destinatário na NF.`;
 
     const resp = await fetch('/api/claude', {
@@ -2403,9 +2413,25 @@ const CATS_DEF = [
   'Segurança | Serviços de Terceiros',
   'Ar-condicionado | Manutenção Preventiva',
   'Manutenção predial | Preventiva',
+  'Elevador | Manutenção Preventiva',
+  'Elevador| Manutenção Preventiva',
   'Serviços Gerais | Manutenção Corretiva',
   'Materiais/Equipamentos | Manutenção Corretiva',
-  'Elevador| Manutenção Preventiva',
+  'Compras de facilities',
+  'Limpeza dos estofados',
+  'Higienização equipamento de IS',
+  'Dedetização',
+  "Limpeza da caixa d'água",
+  'Atualização CNES (semestral)',
+  'Recarga de extintores de incêndio',
+  'Seguro incêndio',
+  'Revovação carta fiança',
+  'Seguro fiança - parcela',
+  'Melhorias | Obras e Benfeitorias',
+  'Enxoval da Casa Genial - Clínico',
+  'Frete de envio de equipamentos',
+  'Serviços de Tecnologia',
+  'Compra de equipamento',
   'Insumos',
   'Compras emergenciais',
   'Aluguel',
@@ -2414,8 +2440,8 @@ const CATS_DEF = [
   'Contas de Consumo [Água, Energia]',
 ];
 
-const ALL_CGS_G = ['Morumbi','Pinheiros','Tatuapé','Paraíso','Alphaville','Anália Franco','Santana','Escritório'];
-const CG_COLORS_G = {'Morumbi':'#7C3AED','Pinheiros':'#2563EB','Tatuapé':'#059669','Paraíso':'#D97706','Alphaville':'#DC2626','Anália Franco':'#DB2777','Santana':'#0891B2','Escritório':'#6B7280'};
+const ALL_CGS_G = ['Morumbi','Pinheiros','Tatuapé','Paraíso','Alphaville','Anália Franco','Santana','Escritório','Hub Osasco'];
+const CG_COLORS_G = {'Morumbi':'#7C3AED','Pinheiros':'#2563EB','Tatuapé':'#059669','Paraíso':'#D97706','Alphaville':'#DC2626','Anália Franco':'#DB2777','Santana':'#0891B2','Escritório':'#6B7280','Hub Osasco':'#0D9488'};
 
 let _gastosData = null;
 let _gastosMes  = null;
@@ -2468,7 +2494,13 @@ function renderGastos() {
     nfMap[cat].push(n);
   });
 
-  const CATS_HIDDEN = [
+  const is2027Gastos = (_gastosMes || '') >= '2027-01';
+  const CATS_HIDDEN = is2027Gastos ? [
+    'Obras e Benfeitorias - Expansão',
+    'Obras e Benfeitorias',
+    'Compras emergenciais',
+    '31104 - Outras Despesas - Facilities',
+  ] : [
     'Melhorias | Obras e Benfeitorias',
     'Obras e Benfeitorias - Expansão',
     'Obras e Benfeitorias',
@@ -2671,7 +2703,7 @@ function switchGastosCG(cg) {
 
 // ─── CARTÃO CORPORATIVO ──────────────────────────────────────────────────────
 
-const ALL_CGS_CARTAO = ['Morumbi','Pinheiros','Tatuapé','Paraíso','Alphaville','Anália Franco','Santana','Escritório'];
+const ALL_CGS_CARTAO = ['Morumbi','Pinheiros','Tatuapé','Paraíso','Alphaville','Anália Franco','Santana','Escritório','Hub Osasco'];
 
 let _cartaoData = null;
 let _cartaoMes  = null;
@@ -2869,9 +2901,4 @@ function switchCartaoCG(cg) { _cartaoCG = cg; renderCartao(); }
 </script>
 </body>
 </html>
-
-
-
-
-
 
