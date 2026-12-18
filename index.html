@@ -620,7 +620,7 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:1
             </div>
             <div class="ff" id="outro-w" style="display:none"><label>Nome do fornecedor *</label><input type="text" id="f-forn-o" placeholder="Nome completo…"></div>
             <div class="ff"><label>Nº NF *</label><input type="text" id="f-nf" placeholder="Ex: 25239"></div>
-            <div class="ff"><label>Valor (R$) *</label><input type="number" id="f-val" placeholder="0,00" step="0.01" min="0"></div>
+            <div class="ff"><label>Valor Líquido (R$) *</label><input type="number" id="f-val" placeholder="0,00" step="0.01" min="0"></div>
           </div>
           <div class="fg3" style="margin-top:16px">
             <div class="ff"><label>Unidade (CG) *</label>
@@ -777,7 +777,7 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:1
                   <th style="font-size:11px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.8px;padding:10px 16px;text-align:left;background:var(--surface2);border-bottom:1px solid var(--border)">Fornecedor</th>
                   <th style="font-size:11px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.8px;padding:10px 16px;text-align:left;background:var(--surface2);border-bottom:1px solid var(--border)">CG</th>
                   <th style="font-size:11px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.8px;padding:10px 16px;text-align:left;background:var(--surface2);border-bottom:1px solid var(--border)">Categoria</th>
-                  <th style="font-size:11px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.8px;padding:10px 16px;text-align:left;background:var(--surface2);border-bottom:1px solid var(--border)">Valor</th>
+                  <th style="font-size:11px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.8px;padding:10px 16px;text-align:left;background:var(--surface2);border-bottom:1px solid var(--border)">Valor Líquido</th>
                   <th style="font-size:11px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.8px;padding:10px 16px;text-align:left;background:var(--surface2);border-bottom:1px solid var(--border)">Vencimento</th>
                   <th style="font-size:11px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.8px;padding:10px 16px;text-align:left;background:var(--surface2);border-bottom:1px solid var(--border)">Mês Ref.</th>
                   <th style="font-size:11px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.8px;padding:10px 16px;text-align:left;background:var(--surface2);border-bottom:1px solid var(--border)">Status</th>
@@ -1801,11 +1801,13 @@ async function massaProcessar() {
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             docs: [{ type: b64.type, data: b64.data }],
-            prompt: `Analise esta nota fiscal e responda SOMENTE em JSON válido sem markdown:
+            prompt: `Analise esta nota fiscal e responda SOMENTE em JSON válido sem markdown.
+REGRA IMPORTANTE: "valor_nf" deve ser SEMPRE o VALOR LÍQUIDO a pagar (após descontar retenções/impostos como IRRF, PIS, COFINS, CSLL, INSS, ISS retido ou deduções). Se não houver retenção, use o valor total da NF. Informe também "valor_bruto_nf" com o valor bruto/total antes das retenções (números puros com ponto decimal).
 {
   "fornecedor": "nome do emitente",
   "nf_numero": "número da NF",
   "valor_nf": 0.00,
+  "valor_bruto_nf": 0.00,
   "data_vencimento": "YYYY-MM-DD",
   "mes_referencia": "YYYY-MM",
   "cg_sugerida": "unidade identificada pelo endereço do destinatário",
@@ -1821,18 +1823,27 @@ Categorias: ${CAT_OPTS.join(', ')}.`
         if(!json.ok) throw new Error(json.error);
         const raw = json.text.replace(/\`\`\`json|\`\`\`/g,'').trim();
         const result = JSON.parse(raw);
-        // Normaliza valor para número puro
+        // Normaliza valor para número puro (valor líquido)
         if (result.valor_nf !== undefined) result.valor_nf = parseSafeFloat(result.valor_nf);
+        const grossMassa = result.valor_bruto_nf !== undefined ? parseSafeFloat(result.valor_bruto_nf) : '';
+        const hasRetMassa = !!(grossMassa !== '' && result.valor_nf !== '' && Math.abs(grossMassa - result.valor_nf) > 0.02);
+        if (hasRetMassa) {
+          const tagBruto = ` [Valor líquido; bruto NF: R$ ${parseFloat(grossMassa).toLocaleString('pt-BR',{minimumFractionDigits:2})}]`;
+          if (!(result.descricao_servico || '').includes('bruto NF:')) {
+            result.descricao_servico = ((result.descricao_servico || '').trim() + tagBruto).trim();
+          }
+        }
         // Detecta anomalia de mês: se Gemini identificou mês diferente do portal → review
         const mesGemini = result.mes_referencia || '';
         const mesPortal = S.mes || '';
         const mesOk = !mesGemini || mesGemini === mesPortal;
         const cgOk  = result.confianca_cg === 'alta';
-        let novoStatus = (cgOk && mesOk) ? 'ok' : 'review';
+        let novoStatus = (cgOk && mesOk && !hasRetMassa) ? 'ok' : 'review';
         // Guarda motivo do review para mostrar tooltip
         let reviewMotivo = [];
         if (!cgOk)  reviewMotivo.push('CG incerta');
         if (!mesOk) reviewMotivo.push(`Mês detectado: ${mlabel(mesGemini)} (esperado: ${mlabel(mesPortal)})`);
+        if (hasRetMassa) reviewMotivo.push(`Retenção detectada (bruto R$ ${parseFloat(grossMassa).toLocaleString('pt-BR',{minimumFractionDigits:2})})`);
         M.results[idx] = { ...M.results[idx], data: result, status: novoStatus, reviewMotivo: reviewMotivo.join(' · ') };
       } catch(e) {
         M.results[idx] = { ...M.results[idx], status: 'error', error: e.message };
@@ -2139,10 +2150,11 @@ async function extractWithAI() {
     const prompt = `Analise este(s) documento(s). Pode haver uma Nota Fiscal (NF) e/ou um Boleto Bancário de uma clínica de saúde em São Paulo.
 
 REGRAS IMPORTANTES:
-- valor_nf: pegue SEMPRE da NOTA FISCAL (documento com CNPJ emitente, discriminação de serviços, impostos). NUNCA use o valor do boleto.
+- valor_nf: pegue SEMPRE o VALOR LÍQUIDO a pagar da NOTA FISCAL (após descontar retenções/impostos como IRRF, PIS, COFINS, CSLL, INSS, ISS retido ou deduções/descontos). Se não houver retenções explícitas (bruto = líquido), use o valor total da NF. Se houver boleto anexo e o valor do boleto divergir do valor líquido da NF, mantenha o valor líquido da NF em valor_nf e descreva a diferença em "alerta_retencao".
+- valor_bruto_nf: informe o valor bruto/total dos serviços da NF antes das retenções (se não houver retenções, igual a valor_nf).
 - data_vencimento: pegue SEMPRE do BOLETO BANCÁRIO (linha digitável, data de vencimento do boleto). Se não houver boleto, use a data de vencimento da NF.
-- Se houver apenas um documento, trate-o como NF e extraia valor e vencimento dele.
-- valor_nf deve ser um número puro sem formatação, exemplo: 2360.55 (use ponto como separador decimal, sem pontos de milhar, sem R$)
+- Se houver apenas um documento, trate-o como NF e extraia o valor líquido e o vencimento dele.
+- valor_nf e valor_bruto_nf devem ser números puros sem formatação, exemplo: 2360.55 (use ponto como separador decimal, sem pontos de milhar, sem R$).
 
 Responda SOMENTE em JSON válido, sem markdown:
 
@@ -2150,6 +2162,9 @@ Responda SOMENTE em JSON válido, sem markdown:
   "fornecedor": "nome completo do fornecedor/emitente da NF",
   "nf_numero": "número da nota fiscal",
   "valor_nf": 0.00,
+  "valor_bruto_nf": 0.00,
+  "teve_retencao": false,
+  "alerta_retencao": "",
   "data_vencimento": "YYYY-MM-DD",
   "mes_referencia": "YYYY-MM",
   "endereco_destino": "endereço do destinatário na NF",
@@ -2253,10 +2268,20 @@ function applyAIResult(r) {
     setTimeout(() => sel.closest('.ff')?.classList.remove('field-ai'), 2000);
   }
 
+  const netVal = r.valor_nf !== undefined ? parseSafeFloat(r.valor_nf) : '';
+  const grossVal = r.valor_bruto_nf !== undefined ? parseSafeFloat(r.valor_bruto_nf) : '';
+  const hasRetention = !!(r.teve_retencao || (grossVal !== '' && netVal !== '' && Math.abs(grossVal - netVal) > 0.02));
+
   if (r.nf_numero)       setField('f-nf', r.nf_numero);
-  if (r.valor_nf)        setField('f-val', parseSafeFloat(r.valor_nf));
+  if (netVal !== '')     setField('f-val', netVal);
   if (r.data_vencimento) setField('f-venc', r.data_vencimento);
-  if (r.descricao_servico) setField('f-com', r.descricao_servico);
+  if (r.descricao_servico || hasRetention) {
+    const baseDesc = (r.descricao_servico || '').trim();
+    const obsRet = (hasRetention && grossVal !== '')
+      ? ` [Valor líquido; bruto NF: R$ ${parseFloat(grossVal).toLocaleString('pt-BR',{minimumFractionDigits:2})}]`
+      : '';
+    setField('f-com', (baseDesc + obsRet).trim());
+  }
 
   if (r.mes_referencia) {
     const mesDetectado = r.mes_referencia;
@@ -2288,7 +2313,8 @@ function applyAIResult(r) {
   document.getElementById('ai-panel').style.display = 'block';
   const fields = [
     r.fornecedor         && `🏢 <b>Fornecedor:</b> ${r.fornecedor}`,
-    r.valor_nf           && `💰 <b>Valor NF:</b> R$ ${parseFloat(r.valor_nf).toLocaleString('pt-BR',{minimumFractionDigits:2})}`,
+    netVal !== ''        && `💰 <b>Valor líquido (budget):</b> R$ ${parseFloat(netVal).toLocaleString('pt-BR',{minimumFractionDigits:2})}${hasRetention && grossVal !== '' ? ` <span style="color:var(--text-dim);font-size:11.5px">(bruto NF: R$ ${parseFloat(grossVal).toLocaleString('pt-BR',{minimumFractionDigits:2})})</span>` : ''}`,
+    r.alerta_retencao    && `⚠️ <b style="color:var(--yellow)">Retenção / Alerta:</b> ${r.alerta_retencao}`,
     r.data_vencimento    && `📅 <b>Vencimento:</b> ${new Date(r.data_vencimento+'T00:00:00').toLocaleDateString('pt-BR')}`,
     r.mes_referencia     && `📆 <b>Mês ref.:</b> ${mlabel(r.mes_referencia)}`,
     r.cg_sugerida        && `📍 <b>CG:</b> ${r.cg_sugerida}`,
